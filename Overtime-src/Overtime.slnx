@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Overtime.csproj" />
+  <Project Path="CSInputs/CSInputs.csproj" />
+</Solution>

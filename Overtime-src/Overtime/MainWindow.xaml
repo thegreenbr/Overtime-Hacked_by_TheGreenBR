@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="Overtime.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" Title="Overtime" Icon="Assets/Overtime.ico" Width="720" Height="600" MinWidth="620" MinHeight="460" WindowStyle="None" ResizeMode="CanResize" Background="#0C0C0C" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="12" UseLayoutRounding="True" SnapsToDevicePixels="True" xmlns:overtime="clr-namespace:Overtime;assembly=Overtime">
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="12" UseAeroCaptionButtons="False" />
+  </shell:WindowChrome.WindowChrome>
+  <Border Name="WindowContent" CornerRadius="12" Background="{DynamicResource WindowBackdrop}" BorderBrush="#353535" BorderThickness="1">
+    <Grid>
+      <Border CornerRadius="12" Background="{DynamicResource BackdropShade}" IsHitTestVisible="False" />
+      <Border Padding="16">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="54" />
+            <RowDefinition Height="1" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="1" />
+            <RowDefinition Height="55" />
+          </Grid.RowDefinitions>
+          <Grid Background="#00FFFFFF" MouseLeftButtonDown="DragTitle">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Border Width="42" Height="42" CornerRadius="9" Background="#181818" BorderBrush="#444444" BorderThickness="1" Margin="0,0,12,0" VerticalAlignment="Center">
+                <Viewbox Width="34" Height="34" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Canvas Width="48" Height="48">
+                    <Path Fill="#F8F8F8" Data="M24,24 L24,2 L31,17" />
+                    <Path Fill="#A9A9A9" Data="M24,24 L31,17 L46,24" />
+                    <Path Fill="#E2E2E2" Data="M24,24 L46,24 L31,31" />
+                    <Path Fill="#858585" Data="M24,24 L31,31 L24,46" />
+                    <Path Fill="#F8F8F8" Data="M24,24 L24,46 L17,31" />
+                    <Path Fill="#A9A9A9" Data="M24,24 L17,31 L2,24" />
+                    <Path Fill="#E2E2E2" Data="M24,24 L2,24 L17,17" />
+                    <Path Fill="#858585" Data="M24,24 L17,17 L24,2" />
+                  </Canvas>
+                </Viewbox>
+              </Border>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="overtime." FontSize="24" FontWeight="Bold" Foreground="#F5F5F5" />
+                <TextBlock Text="PRECISION ENGINE" FontSize="10" FontWeight="Medium" Foreground="#BDBDBD" Margin="1,0,0,0" />
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock Name="BuildLabel" Text="BUILD / 1.0.0 — Closed Beta" Foreground="{DynamicResource Muted}" FontSize="10" Margin="0,0,12,0" />
+              <Button Content="—" ToolTip="Minimize to Windows notification area" Margin="0,0,4,0" Width="30" Click="Minimize" />
+              <Button Content="□" Margin="0,0,4,0" Width="30" Click="Maximize" />
+              <Button Content="×" FontSize="15" Width="30" Click="CloseApp" />
+            </StackPanel>
+          </Grid>
+          <Border Grid.Row="1" Background="{DynamicResource Stroke}" />
+          <Grid Row="2" Margin="0,12">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="143" />
+              <ColumnDefinition Width="1" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <DockPanel Margin="0,0,11,0">
+              <StackPanel DockPanel.Dock="Bottom">
+                <Button Content="+  New profile" Margin="0,6,0,4" Click="NewProfile" />
+                <Button Name="EditButton" Content="Edit actions" Margin="0,0,0,4" Click="EditProfile" />
+                <Button Name="DeleteButton" Content="Delete profile" Margin="0,0,0,8" Click="DeleteProfile" />
+                <Button Content="◈  Appearance" Foreground="{DynamicResource Accent}" Click="OpenAppearance" />
+                <TextBlock Text="OBSIDIAN / SILVER" Foreground="{DynamicResource Muted}" FontSize="9" Margin="0,9,0,0" />
+              </StackPanel>
+              <TextBlock DockPanel.Dock="Top" Text="01 / WORKSPACE" Foreground="{DynamicResource Accent}" FontSize="10" FontWeight="SemiBold" Margin="5,0,0,8" />
+              <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Name="Navigation" />
+              </ScrollViewer>
+            </DockPanel>
+            <Border Grid.Column="1" Background="{DynamicResource Stroke}" />
+            <DockPanel Name="ProfileContent" Grid.Column="2" Margin="14,0,0,0">
+              <StackPanel DockPanel.Dock="Top">
+                <TextBlock Name="ProfileTitle" FontSize="23" FontWeight="Bold" />
+                <TextBlock Name="ProfileSubtitle" Foreground="{DynamicResource Muted}" Margin="0,2,0,10" />
+                <Border Name="SharedNote" Background="{DynamicResource AccentSoft}" CornerRadius="6" Padding="8" Margin="0,0,0,8">
+                  <TextBlock Text="GENERAL / Universal actions inherited" Foreground="{DynamicResource Accent}" FontSize="10" />
+                </Border>
+                <WrapPanel Name="AnchorPanel" Visibility="Collapsed" Margin="0,0,0,8">
+                  <Button Name="AnchorCalibrate" Content="Calibrate title" ToolTip="Stops the engine. Focus the allowed window and point at the center of Shark Anchor within four seconds." Padding="6,2" Click="CalibrateAnchor" />
+                </WrapPanel>
+              </StackPanel>
+              <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1" CornerRadius="10" Padding="9">
+                <DockPanel>
+                  <Grid DockPanel.Dock="Top" Margin="0,0,8,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="90" />
+                      <ColumnDefinition Name="DelayHeaderColumn" Width="64" />
+                      <ColumnDefinition Width="44" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="ACTION" Foreground="{DynamicResource Muted}" FontSize="10" />
+                    <TextBlock Grid.Column="1" Text="KEYBIND" Foreground="{DynamicResource Muted}" FontSize="10" />
+                    <TextBlock Name="DelayHeader" Grid.Column="2" Text="MS" Foreground="{DynamicResource Muted}" FontSize="10" />
+                    <TextBlock Grid.Column="3" Text="ON" Foreground="{DynamicResource Muted}" FontSize="10" HorizontalAlignment="Center" />
+                  </Grid>
+                  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Name="ActionRows" Margin="0,0,3,0" />
+                  </ScrollViewer>
+                </DockPanel>
+              </Border>
+            </DockPanel>
+            <ScrollViewer Name="CreditsContent" Grid.Column="2" Margin="14,0,0,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed">
+              <StackPanel>
+                <TextBlock Text="Credits" FontSize="23" FontWeight="Bold" />
+                <TextBlock Text="The people and technology behind Overtime." Foreground="{DynamicResource Muted}" Margin="0,2,0,14" TextWrapping="Wrap" />
+                <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,10">
+                  <StackPanel>
+                    <TextBlock Text="DEVELOPED BY" Foreground="{DynamicResource Muted}" FontSize="10" />
+                    <TextBlock Text="desempate" FontSize="24" FontWeight="Bold" Margin="0,5,0,4" />
+                    <TextBlock Text="Overtime — project, interface and core engine." TextWrapping="Wrap" Foreground="{DynamicResource Muted}" />
+                  </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,10">
+                  <StackPanel>
+                    <TextBlock Text="THIRD-PARTY TECHNOLOGY" FontSize="10" Foreground="{DynamicResource Muted}" />
+                    <TextBlock Text="CSInputs  /  trksyln" FontSize="17" FontWeight="SemiBold" Margin="0,6,0,4" />
+                    <TextBlock Text="Keyboard input library used by the TGMacro project. CSInputs 1.0.5 is referenced under the MIT license." TextWrapping="Wrap" Foreground="{DynamicResource Muted}" />
+                    <TextBlock Margin="0,10,0,0" TextWrapping="Wrap">
+                      <Hyperlink NavigateUri="https://github.com/trksyln/CSInputs" Foreground="{DynamicResource Accent}" RequestNavigate="OpenCreditLink">CSInputs source</Hyperlink>
+                      <Run Text="   ·   " />
+                      <Hyperlink NavigateUri="https://github.com/trksyln/TGMacro" Foreground="{DynamicResource Accent}" RequestNavigate="OpenCreditLink">TGMacro project</Hyperlink>
+                    </TextBlock>
+                    <TextBlock Margin="0,8,0,0">
+                      <Hyperlink NavigateUri="https://github.com/trksyln/CSInputs/blob/main/LICENSE" Foreground="{DynamicResource Accent}" RequestNavigate="OpenCreditLink">MIT license notice</Hyperlink>
+                    </TextBlock>
+                  </StackPanel>
+                </Border>
+                <TextBlock Text="Independent project. Not affiliated with TGMacro or its developer." Foreground="{DynamicResource Muted}" FontSize="10" TextWrapping="Wrap" Margin="0,4,0,0" />
+              </StackPanel>
+            </ScrollViewer>
+          </Grid>
+          <Border Grid.Row="3" Background="{DynamicResource Stroke}" />
+          <Grid Row="4" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Name="EngineStatus" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource Accent}" />
+              <TextBlock Name="StatusText" Foreground="{DynamicResource Muted}" FontSize="10" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+              <TextBlock Foreground="#999999" FontSize="10" Margin="0,2,0,0">
+                <Hyperlink Name="CreditsLink" Foreground="{DynamicResource Accent}" TextDecorations="Underline" Click="OpenCredits">Credits</Hyperlink>
+                <Run Text="  •  \ toggle  •  F6 stop" />
+              </TextBlock>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button Name="EngineButton" Content="ON" MinWidth="90" ToolTip="Toggle engine / backslash globally" Background="{DynamicResource Accent}" Foreground="{DynamicResource AccentInk}" BorderBrush="{DynamicResource Accent}" Padding="17,8" FontWeight="SemiBold" Click="ToggleEngine" />
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+</Window>
